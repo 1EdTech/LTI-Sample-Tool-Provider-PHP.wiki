@@ -29,14 +29,14 @@ CREATE TABLE item (
   created datetime NOT NULL,
   updated datetime NOT NULL,
   PRIMARY KEY (item_pk)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8';
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 CREATE TABLE rating (
   item_pk int(11) NOT NULL,
   user_pk int(11) NOT NULL,
   rating decimal(10,2) NOT NULL,
-  PRIMARY KEY (item_uk, user_pk)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8';
+  PRIMARY KEY (item_pk, user_pk)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
  
 ALTER TABLE item
   ADD CONSTRAINT item_lti_resource_link_FK1 FOREIGN KEY (resource_link_pk)
